@@ -1,0 +1,1622 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GLTur - Viva, viaje e aventure-se com quem entende de experiência</title>
+  <meta name="description" content="Com a GLTur, você não compra uma viagem. Você vive dias leves, bem organizados e cheios de histórias pra contar.">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            background: '#faf9f7',
+            foreground: '#1a1915',
+            card: '#ffffff',
+            'card-foreground': '#1a1915',
+            primary: '#2d6a4f',
+            'primary-foreground': '#faf9f7',
+            secondary: '#e8e4dc',
+            'secondary-foreground': '#3d3a35',
+            muted: '#f0ede8',
+            'muted-foreground': '#6b6560',
+            accent: '#d4a843',
+            'accent-foreground': '#1a1915',
+            border: '#ddd8d0',
+            input: '#e8e4dc',
+            ring: '#2d6a4f',
+          },
+          borderRadius: {
+            lg: '0.75rem',
+            xl: '1rem',
+            '2xl': '1.5rem',
+          },
+          animation: {
+            'float': 'float 3s ease-in-out infinite',
+            'marquee': 'marquee 30s linear infinite',
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-10px)' },
+            },
+            marquee: {
+              '0%': { transform: 'translateX(0)' },
+              '100%': { transform: 'translateX(-50%)' },
+            },
+          },
+        },
+      },
+    }
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+  </style>
+</head>
+<body class="bg-background text-foreground font-sans min-h-screen">
+
+  <!-- HEADER -->
+  <header id="header" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500 bg-transparent py-5">
+    <div class="container mx-auto px-4 lg:px-8">
+      <div class="flex items-center justify-between">
+        <a href="#" class="flex items-center gap-2 group">
+          <img src="WhatsApp Image 2026-01-16 at 15.22.26.jpeg" alt="GLTur Logo" class="w-12 h-12 object-contain rounded-lg">
+          <span class="font-bold text-xl tracking-tight text-white header-text">GLTur</span>
+        </a>
+        
+        <nav class="hidden lg:flex items-center gap-8">
+          <a href="#sobre" class="text-sm font-medium text-white/80 hover:text-accent relative group nav-link">
+            Sobre
+            <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-accent transition-all duration-300 group-hover:w-full"></span>
+          </a>
+          <a href="#destinos" class="text-sm font-medium text-white/80 hover:text-accent relative group nav-link">
+            Destinos
+            <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-accent transition-all duration-300 group-hover:w-full"></span>
+          </a>
+          <a href="#pacotes" class="text-sm font-medium text-white/80 hover:text-accent relative group nav-link">
+            Pacotes
+            <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-accent transition-all duration-300 group-hover:w-full"></span>
+          </a>
+          <a href="#como-funciona" class="text-sm font-medium text-white/80 hover:text-accent relative group nav-link">
+            Como funciona
+            <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-accent transition-all duration-300 group-hover:w-full"></span>
+          </a>
+          <a href="#faq" class="text-sm font-medium text-white/80 hover:text-accent relative group nav-link">
+            FAQ
+            <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-accent transition-all duration-300 group-hover:w-full"></span>
+          </a>
+        </nav>
+
+        <div class="hidden lg:flex items-center gap-4">
+          <a href="https://wa.me/5571987530126" target="_blank" rel="noopener noreferrer" 
+             class="bg-primary hover:bg-primary/90 text-white rounded-full px-6 py-2.5 flex items-center gap-2 shadow-lg shadow-primary/25 transition-all hover:shadow-xl hover:scale-105 font-medium">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+            Fale conosco
+          </a>
+        </div>
+
+        <button id="mobile-menu-btn" class="lg:hidden p-2 rounded-lg text-white">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <!-- Mobile Menu -->
+      <div id="mobile-menu" class="lg:hidden absolute top-full left-0 right-0 bg-card shadow-xl transition-all duration-300 overflow-hidden max-h-0 opacity-0">
+        <nav class="flex flex-col p-4 gap-2">
+          <a href="#sobre" class="text-foreground/80 hover:text-primary py-3 px-4 rounded-lg hover:bg-muted transition-colors font-medium">Sobre</a>
+          <a href="#destinos" class="text-foreground/80 hover:text-primary py-3 px-4 rounded-lg hover:bg-muted transition-colors font-medium">Destinos</a>
+          <a href="#pacotes" class="text-foreground/80 hover:text-primary py-3 px-4 rounded-lg hover:bg-muted transition-colors font-medium">Pacotes</a>
+          <a href="#como-funciona" class="text-foreground/80 hover:text-primary py-3 px-4 rounded-lg hover:bg-muted transition-colors font-medium">Como funciona</a>
+          <a href="#faq" class="text-foreground/80 hover:text-primary py-3 px-4 rounded-lg hover:bg-muted transition-colors font-medium">FAQ</a>
+          <a href="https://wa.me/5571987530126" target="_blank" rel="noopener noreferrer" class="mt-2 bg-primary hover:bg-primary/90 text-white rounded-full px-6 py-3 flex items-center justify-center gap-2 font-medium">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+            Fale conosco
+          </a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section class="relative min-h-screen flex items-center overflow-hidden">
+    <div class="absolute inset-0 z-0">
+      <img src="WhatsApp Image 2026-01-16 at 09.40.47 (2).jpeg" alt="Grupo GLTur na Chapada Diamantina" class="w-full h-full object-cover">
+      <div class="absolute inset-0 bg-gradient-to-r from-foreground/90 via-foreground/70 to-foreground/40"></div>
+      <div class="absolute inset-0 bg-gradient-to-t from-foreground/80 via-transparent to-transparent"></div>
+    </div>
+
+    <!-- Floating Elements -->
+    <div class="absolute top-1/4 right-10 lg:right-20 z-10 hidden lg:block animate-float">
+      <div class="bg-white/95 backdrop-blur-md rounded-2xl p-4 shadow-2xl">
+        <div class="flex items-center gap-3">
+          <div class="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" class="text-primary"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          </div>
+          <div>
+            <p class="font-bold text-foreground">4.9/5</p>
+            <p class="text-xs text-muted-foreground">500+ avaliações</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="absolute bottom-1/4 right-1/4 z-10 hidden lg:block animate-float" style="animation-delay: 1s">
+      <div class="bg-white/95 backdrop-blur-md rounded-2xl p-4 shadow-2xl">
+        <div class="flex items-center gap-3">
+          <div class="flex -space-x-2">
+            <img src="WhatsApp Image 2026-01-16 at 09.42.52 (9).jpeg" alt="Viajante" class="w-10 h-10 rounded-full border-2 border-white object-cover">
+            <img src="WhatsApp Image 2026-01-16 at 09.42.52 (7).jpeg" alt="Viajante" class="w-10 h-10 rounded-full border-2 border-white object-cover">
+            <img src="WhatsApp Image 2026-01-16 at 09.42.52 (6).jpeg" alt="Viajante" class="w-10 h-10 rounded-full border-2 border-white object-cover">
+          </div>
+          <div>
+            <p class="font-bold text-foreground">+500</p>
+            <p class="text-xs text-muted-foreground">Viajantes felizes</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Content -->
+    <div class="container mx-auto px-4 lg:px-8 relative z-10 pt-24">
+      <div class="max-w-3xl">
+        <span class="inline-flex items-center mb-6 bg-white/20 text-white border border-white/30 backdrop-blur-sm px-4 py-2 text-sm rounded-full">
+          <span class="w-2 h-2 rounded-full bg-accent mr-2 animate-pulse"></span>
+          Próximas vagas limitadas
+        </span>
+
+        <h1 class="text-4xl md:text-5xl lg:text-7xl font-bold text-white leading-tight mb-6">
+          <span class="block">Viva, viaje e</span>
+          <span class="block text-accent">aventure-se</span>
+          <span class="block text-white/80">com quem entende.</span>
+        </h1>
+
+        <p class="text-lg md:text-xl text-white/80 mb-8 max-w-xl leading-relaxed">
+          Com a GLTur, você não compra uma viagem. Você vive dias leves, bem organizados e cheios de histórias pra contar.
+        </p>
+
+        <div class="flex flex-col sm:flex-row gap-4 mb-12">
+          <a href="https://wa.me/5571987530126" target="_blank" rel="noopener noreferrer" 
+             class="inline-flex items-center justify-center bg-accent hover:bg-accent/90 text-foreground rounded-full px-8 h-14 text-lg font-semibold shadow-xl shadow-accent/30 transition-all hover:shadow-2xl hover:scale-105">
+            Quero viajar com a GLTur
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ml-2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+
+          <a href="https://instagram.com/gltur.excursoes" target="_blank" rel="noopener noreferrer" 
+             class="inline-flex items-center justify-center bg-white/10 border border-white/30 text-white hover:bg-white/20 rounded-full px-8 h-14 text-lg backdrop-blur-sm">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mr-2"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+            Ver experiências
+          </a>
+        </div>
+
+        <div class="flex flex-wrap gap-6 text-white/70">
+          <div class="flex items-center gap-2">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <span class="text-sm">Resposta rápida</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            <span class="text-sm">Atendimento humano</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/></svg>
+            <span class="text-sm">Sem compromisso</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scroll Indicator -->
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 z-10">
+      <div class="w-6 h-10 border-2 border-white/50 rounded-full flex justify-center pt-2">
+        <div class="w-1.5 h-3 bg-white/50 rounded-full animate-bounce"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MARQUEE SECTION -->
+  <section class="py-6 bg-primary overflow-hidden">
+    <div class="flex animate-marquee">
+      <div class="flex items-center shrink-0"><span class="text-white font-bold text-sm md:text-base tracking-widest px-8">AVENTURA</span><span class="text-accent text-2xl">•</span></div>
+      <div class="flex items-center shrink-0"><span class="text-white font-bold text-sm md:text-base tracking-widest px-8">EXPERIÊNCIAS</span><span class="text-accent text-2xl">•</span></div>
+      <div class="flex items-center shrink-0"><span class="text-white font-bold text-sm md:text-base tracking-widest px-8">CHAPADA DIAMANTINA</span><span class="text-accent text-2xl">•</span></div>
+      <div class="flex items-center shrink-0"><span class="text-white font-bold text-sm md:text-base tracking-widest px-8">MORRO DE SÃO PAULO</span><span class="text-accent text-2xl">•</span></div>
+      <div class="flex items-center shrink-0"><span class="text-white font-bold text-sm md:text-base tracking-widest px-8">PRAIAS</span><span class="text-accent text-2xl">•</span></div>
+      <div class="flex items-center shrink-0"><span class="text-white font-bold text-sm md:text-base tracking-widest px-8">TRILHAS</span><span class="text-accent text-2xl">•</span></div>
+      <div class="flex items-center shrink-0"><span class="text-white font-bold text-sm md:text-base tracking-widest px-8">CONEXÕES</span><span class="text-accent text-2xl">•</span></div>
+      <div class="flex items-center shrink-0"><span class="text-white font-bold text-sm md:text-base tracking-widest px-8">MEMÓRIAS</span><span class="text-accent text-2xl">•</span></div>
+      <div class="flex items-center shrink-0"><span class="text-white font-bold text-sm md:text-base tracking-widest px-8">NATUREZA</span><span class="text-accent text-2xl">•</span></div>
+      <div class="flex items-center shrink-0"><span class="text-white font-bold text-sm md:text-base tracking-widest px-8">ROTEIROS EXCLUSIVOS</span><span class="text-accent text-2xl">•</span></div>
+      <!-- Repeat for seamless loop -->
+      <div class="flex items-center shrink-0"><span class="text-white font-bold text-sm md:text-base tracking-widest px-8">AVENTURA</span><span class="text-accent text-2xl">•</span></div>
+      <div class="flex items-center shrink-0"><span class="text-white font-bold text-sm md:text-base tracking-widest px-8">EXPERIÊNCIAS</span><span class="text-accent text-2xl">•</span></div>
+      <div class="flex items-center shrink-0"><span class="text-white font-bold text-sm md:text-base tracking-widest px-8">CHAPADA DIAMANTINA</span><span class="text-accent text-2xl">•</span></div>
+      <div class="flex items-center shrink-0"><span class="text-white font-bold text-sm md:text-base tracking-widest px-8">MORRO DE SÃO PAULO</span><span class="text-accent text-2xl">•</span></div>
+      <div class="flex items-center shrink-0"><span class="text-white font-bold text-sm md:text-base tracking-widest px-8">PRAIAS</span><span class="text-accent text-2xl">•</span></div>
+      <div class="flex items-center shrink-0"><span class="text-white font-bold text-sm md:text-base tracking-widest px-8">TRILHAS</span><span class="text-accent text-2xl">•</span></div>
+      <div class="flex items-center shrink-0"><span class="text-white font-bold text-sm md:text-base tracking-widest px-8">CONEXÕES</span><span class="text-accent text-2xl">•</span></div>
+      <div class="flex items-center shrink-0"><span class="text-white font-bold text-sm md:text-base tracking-widest px-8">MEMÓRIAS</span><span class="text-accent text-2xl">•</span></div>
+      <div class="flex items-center shrink-0"><span class="text-white font-bold text-sm md:text-base tracking-widest px-8">NATUREZA</span><span class="text-accent text-2xl">•</span></div>
+      <div class="flex items-center shrink-0"><span class="text-white font-bold text-sm md:text-base tracking-widest px-8">ROTEIROS EXCLUSIVOS</span><span class="text-accent text-2xl">•</span></div>
+    </div>
+  </section>
+
+  <!-- ABOUT SECTION -->
+  <section id="sobre" class="py-24 lg:py-32 bg-white">
+    <div class="container mx-auto px-4 lg:px-8">
+      <div class="grid lg:grid-cols-2 gap-16 items-center">
+        <div class="relative fade-in-left">
+          <div class="grid grid-cols-2 gap-4">
+            <div class="space-y-4">
+              <div class="rounded-2xl overflow-hidden aspect-[4/5] shadow-2xl">
+                <img src="WhatsApp Image 2026-01-16 at 09.42.52 (9).jpeg" alt="Grupo na Gruta da Lapa Doce" class="w-full h-full object-cover hover:scale-110 transition-transform duration-500">
+              </div>
+              <div class="rounded-2xl overflow-hidden aspect-square shadow-xl">
+                <img  src="WhatsApp Image 2026-01-16 at 09.42.52 (7).jpeg" alt="Viajante na água cristalina" class="w-full h-full object-cover hover:scale-110 transition-transform duration-500">
+              </div>
+            </div>
+            <div class="space-y-4 pt-8">
+              <div class="rounded-2xl overflow-hidden aspect-square shadow-xl">
+                <img src="WhatsApp Image 2026-01-16 at 09.42.52 (6).jpeg" alt="Guarda-chuvas coloridos" class="w-full h-full object-cover hover:scale-110 transition-transform duration-500">
+              </div>
+              <div class="rounded-2xl overflow-hidden aspect-[4/5] shadow-2xl">
+                <img src="WhatsApp Image 2026-01-16 at 09.42.52 (5).jpeg" alt="Viajante no coração de flores" class="w-full h-full object-cover hover:scale-110 transition-transform duration-500">
+              </div>
+            </div>
+          </div>
+          <div class="absolute -bottom-6 -right-6 bg-primary text-white p-6 rounded-2xl shadow-xl">
+            <p class="text-4xl font-bold">5+</p>
+            <p class="text-sm opacity-80">Anos de experiência</p>
+          </div>
+        </div>
+
+        <div class="fade-in-right">
+          <span class="text-primary font-semibold tracking-wider uppercase text-sm">Quem somos</span>
+          <h2 class="text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mt-4 mb-6 leading-tight">
+            A GLTur nasceu pra quem quer <span class="text-primary">sair da rotina</span> sem dor de cabeça.
+          </h2>
+          <p class="text-lg text-muted-foreground mb-8 leading-relaxed">
+            Aqui, cada viagem é pensada pra você aproveitar de verdade, em grupo, com organização, segurança e aquele clima de aventura boa.
+          </p>
+          <p class="text-lg text-muted-foreground mb-10 leading-relaxed">
+            <strong class="text-foreground">Nada de correria.</strong> <strong class="text-foreground">Nada de perrengue.</strong> <span class="text-primary font-semibold">Só viver o momento.</span>
+          </p>
+
+          <div class="grid grid-cols-2 gap-6">
+            <div class="group p-4 rounded-xl hover:bg-muted transition-colors">
+              <div class="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mb-3 group-hover:bg-primary transition-colors">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-primary group-hover:text-white transition-colors"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+              </div>
+              <h3 class="font-semibold text-foreground mb-1">Destinos selecionados</h3>
+              <p class="text-sm text-muted-foreground">Lugares incríveis escolhidos com carinho</p>
+            </div>
+            <div class="group p-4 rounded-xl hover:bg-muted transition-colors">
+              <div class="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mb-3 group-hover:bg-primary transition-colors">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-primary group-hover:text-white transition-colors"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+              </div>
+              <h3 class="font-semibold text-foreground mb-1">Experiência única</h3>
+              <p class="text-sm text-muted-foreground">Momentos que viram histórias</p>
+            </div>
+            <div class="group p-4 rounded-xl hover:bg-muted transition-colors">
+              <div class="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mb-3 group-hover:bg-primary transition-colors">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-primary group-hover:text-white transition-colors"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/></svg>
+              </div>
+              <h3 class="font-semibold text-foreground mb-1">Segurança total</h3>
+              <p class="text-sm text-muted-foreground">Viaje tranquilo, sem preocupações</p>
+            </div>
+            <div class="group p-4 rounded-xl hover:bg-muted transition-colors">
+              <div class="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mb-3 group-hover:bg-primary transition-colors">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-primary group-hover:text-white transition-colors"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/><path d="M5 3v4"/><path d="M19 17v4"/><path d="M3 5h4"/><path d="M17 19h4"/></svg>
+              </div>
+              <h3 class="font-semibold text-foreground mb-1">Tudo organizado</h3>
+              <p class="text-sm text-muted-foreground">É só chegar e curtir</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BENEFITS SECTION -->
+  <section class="py-24 lg:py-32 bg-muted/50">
+    <div class="container mx-auto px-4 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <span class="text-primary font-semibold tracking-wider uppercase text-sm">Benefícios</span>
+        <h2 class="text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mt-4 mb-6">
+          Viajar com a GLTur é <span class="text-primary">diferente</span>
+        </h2>
+        <p class="text-lg text-muted-foreground">
+          Uma experiência que vai além do destino. É sobre pessoas, momentos e histórias.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="group bg-white rounded-2xl p-8 shadow-sm hover:shadow-xl transition-all duration-500 border border-border hover:border-primary/20 fade-in">
+          <div class="w-14 h-14 bg-accent rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-white"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" x2="9.01" y1="9" y2="9"/><line x1="15" x2="15.01" y1="9" y2="9"/></svg>
+          </div>
+          <h3 class="text-xl font-bold text-foreground mb-3">Chegar e só curtir</h3>
+          <p class="text-muted-foreground leading-relaxed">Tudo organizado pra você só aproveitar. Transporte, hospedagem, guias — a gente resolve tudo.</p>
+        </div>
+        <div class="group bg-white rounded-2xl p-8 shadow-sm hover:shadow-xl transition-all duration-500 border border-border hover:border-primary/20 fade-in" style="animation-delay: 100ms">
+          <div class="w-14 h-14 bg-primary rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-white"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <h3 class="text-xl font-bold text-foreground mb-3">Se sentir parte do grupo</h3>
+          <p class="text-muted-foreground leading-relaxed">Energia boa e conexões reais. Conhecer pessoas incríveis faz parte da experiência.</p>
+        </div>
+        <div class="group bg-white rounded-2xl p-8 shadow-sm hover:shadow-xl transition-all duration-500 border border-border hover:border-primary/20 fade-in" style="animation-delay: 200ms">
+          <div class="w-14 h-14 bg-sky-500 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-white"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          </div>
+          <h3 class="text-xl font-bold text-foreground mb-3">Ter tudo resolvido</h3>
+          <p class="text-muted-foreground leading-relaxed">Transporte, guias e experiências inclusos. Sem surpresas, sem perrengue.</p>
+        </div>
+        <div class="group bg-white rounded-2xl p-8 shadow-sm hover:shadow-xl transition-all duration-500 border border-border hover:border-primary/20 fade-in" style="animation-delay: 300ms">
+          <div class="w-14 h-14 bg-orange-500 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-white"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+          </div>
+          <h3 class="text-xl font-bold text-foreground mb-3">Conhecer lugares incríveis</h3>
+          <p class="text-muted-foreground leading-relaxed">Destinos selecionados com carinho. Paisagens que tiram o fôlego.</p>
+        </div>
+        <div class="group bg-white rounded-2xl p-8 shadow-sm hover:shadow-xl transition-all duration-500 border border-border hover:border-primary/20 fade-in" style="animation-delay: 400ms">
+          <div class="w-14 h-14 bg-rose-500 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-white"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+          </div>
+          <h3 class="text-xl font-bold text-foreground mb-3">Voltar querendo a próxima</h3>
+          <p class="text-muted-foreground leading-relaxed">Cada viagem é uma nova história. Quem vai uma vez, sempre volta.</p>
+        </div>
+        <div class="group bg-white rounded-2xl p-8 shadow-sm hover:shadow-xl transition-all duration-500 border border-border hover:border-primary/20 fade-in" style="animation-delay: 500ms">
+          <div class="w-14 h-14 bg-primary rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-white"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </div>
+          <h3 class="text-xl font-bold text-foreground mb-3">Próximos destinos</h3>
+          <p class="text-muted-foreground leading-relaxed">Sempre com novidades. Acompanhe nossos próximos roteiros exclusivos.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS SECTION -->
+  <section class="py-20 bg-primary">
+    <div class="container mx-auto px-4 lg:px-8">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12">
+        <div class="text-center fade-in">
+          <p class="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-2">500<span class="text-accent">+</span></p>
+          <p class="text-white/70 font-medium">Viajantes felizes</p>
+        </div>
+        <div class="text-center fade-in" style="animation-delay: 150ms">
+          <p class="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-2">50<span class="text-accent">+</span></p>
+          <p class="text-white/70 font-medium">Destinos explorados</p>
+        </div>
+        <div class="text-center fade-in" style="animation-delay: 300ms">
+          <p class="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-2">5</p>
+          <p class="text-white/70 font-medium">Anos de experiência</p>
+        </div>
+        <div class="text-center fade-in" style="animation-delay: 450ms">
+          <p class="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-2">4.9<span class="text-accent">/5</span></p>
+          <p class="text-white/70 font-medium">Avaliação média</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DESTINATIONS SECTION -->
+  <section id="destinos" class="py-24 lg:py-32 bg-muted/50">
+    <div class="container mx-auto px-4 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <span class="text-primary font-semibold tracking-wider uppercase text-sm">Destinos</span>
+        <h2 class="text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mt-4 mb-6">
+          Escolha sua <span class="text-primary">sensação</span>
+        </h2>
+        <p class="text-lg text-muted-foreground">
+          Cada destino é uma experiência única. Qual combina mais com você?
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="group overflow-hidden rounded-2xl shadow-xl hover:shadow-2xl transition-all duration-500 bg-white fade-in">
+          <div class="relative h-64 overflow-hidden">
+            <img src="WhatsApp Image 2026-01-16 at 09.44.29 (4).jpeg" alt="Mar, sol e liberdade" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+            <div class="absolute inset-0 bg-gradient-to-t from-foreground/80 via-foreground/20 to-transparent"></div>
+            <span class="absolute top-4 left-4 bg-accent text-foreground px-3 py-1 rounded-full text-sm font-medium flex items-center gap-1">
+              <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+              Praias
+            </span>
+          </div>
+          <div class="p-6">
+            <h3 class="text-xl font-bold text-foreground mb-3">Mar, sol e liberdade</h3>
+            <p class="text-muted-foreground mb-6 leading-relaxed">Praias paradisíacas pra relaxar e curtir. Areia branca, água cristalina e pôr do sol inesquecível.</p>
+            <a href="https://wa.me/5571987530126" target="_blank" rel="noopener noreferrer" class="inline-flex items-center text-primary hover:text-primary/80 font-semibold">
+              Quero viver isso
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ml-2 transition-transform group-hover:translate-x-1"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="group overflow-hidden rounded-2xl shadow-xl hover:shadow-2xl transition-all duration-500 bg-white fade-in" style="animation-delay: 150ms">
+          <div class="relative h-64 overflow-hidden">
+            <img  src="WhatsApp Image 2026-01-16 at 09.44.29 (3).jpeg" alt="Natureza pra respirar fundo" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+            <div class="absolute inset-0 bg-gradient-to-t from-foreground/80 via-foreground/20 to-transparent"></div>
+            <span class="absolute top-4 left-4 bg-primary text-white px-3 py-1 rounded-full text-sm font-medium flex items-center gap-1">
+              <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/></svg>
+              Aventura
+            </span>
+          </div>
+          <div class="p-6">
+            <h3 class="text-xl font-bold text-foreground mb-3">Natureza pra respirar fundo</h3>
+            <p class="text-muted-foreground mb-6 leading-relaxed">Montanhas, trilhas e paisagens de tirar o fôlego. Reconecte-se com a natureza.</p>
+            <a href="https://wa.me/5571987530126" target="_blank" rel="noopener noreferrer" class="inline-flex items-center text-primary hover:text-primary/80 font-semibold">
+              Quero viver isso
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ml-2 transition-transform group-hover:translate-x-1"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="group overflow-hidden rounded-2xl shadow-xl hover:shadow-2xl transition-all duration-500 bg-white fade-in" style="animation-delay: 300ms">
+          <div class="relative h-64 overflow-hidden">
+            <img src="WhatsApp Image 2026-01-16 at 09.44.29 (5).jpeg" alt="Um dia fora da rotina" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+            <div class="absolute inset-0 bg-gradient-to-t from-foreground/80 via-foreground/20 to-transparent"></div>
+            <span class="absolute top-4 left-4 bg-sky-500 text-white px-3 py-1 rounded-full text-sm font-medium flex items-center gap-1">
+              <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/></svg>
+              Day Trip
+            </span>
+          </div>
+          <div class="p-6">
+            <h3 class="text-xl font-bold text-foreground mb-3">Um dia fora da rotina</h3>
+            <p class="text-muted-foreground mb-6 leading-relaxed">Aventuras e descobertas inesquecíveis. Day trips perfeitos pra sair do comum.</p>
+            <a href="https://wa.me/5571987530126" target="_blank" rel="noopener noreferrer" class="inline-flex items-center text-primary hover:text-primary/80 font-semibold">
+              Quero viver isso
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ml-2 transition-transform group-hover:translate-x-1"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NOVA SEÇÃO DE PACOTES DE DESTINOS -->
+  <section id="pacotes" class="py-24 lg:py-32 bg-white">
+    <div class="container mx-auto px-4 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <span class="text-primary font-semibold tracking-wider uppercase text-sm">Pacotes</span>
+        <h2 class="text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mt-4 mb-6">
+          Nossos <span class="text-primary">Destinos</span>
+        </h2>
+        <p class="text-lg text-muted-foreground">
+          Confira os pacotes disponíveis e escolha sua próxima aventura
+        </p>
+      </div>
+
+      <div class="space-y-6">
+        
+        <!-- Destino 1: Praia do Forte + Guarajuba -->
+        <div class="bg-card rounded-2xl shadow-lg overflow-hidden border border-border fade-in">
+          <div class="flex flex-col lg:flex-row">
+            <div class="relative lg:w-1/3 h-64 lg:h-auto">
+              <img src="WhatsApp Image 2026-01-15 at 11.07.41 (2).jpeg" alt="Praia do Forte" class="w-full h-full object-cover">
+              <span class="absolute top-4 left-4 bg-sky-500 text-white px-3 py-1 rounded-full text-sm font-medium flex items-center gap-1">
+                <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+                Day Trip
+              </span>
+            </div>
+            <div class="flex-1 p-6 lg:p-8">
+              <h3 class="text-2xl font-bold text-foreground mb-1">Bate e Volta - Praia do Forte + Guarajuba</h3>
+              <p class="text-primary font-medium mb-4">(Litoral Norte da Bahia)</p>
+              
+              <div class="flex flex-col sm:flex-row sm:items-center gap-4 mb-4 text-muted-foreground">
+                <div class="flex items-center gap-2">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                  <span class="text-sm">Saída às 06:40 do Terminal Náutico (chegar 15 min antes)</span>
+                </div>
+              </div>
+
+              <div class="bg-primary/5 rounded-xl p-4 mb-6">
+                <p class="text-3xl font-bold text-primary">R$ 120,00 <span class="text-base font-normal text-muted-foreground">por pessoa</span></p>
+              </div>
+
+              <div class="border-t border-border pt-4">
+                <button onclick="togglePackageDetails(0)" class="w-full flex items-center justify-between py-2 text-left hover:text-primary transition-colors">
+                  <span class="font-semibold text-foreground">Ver detalhes do passeio</span>
+                  <svg class="package-icon-0 w-5 h-5 text-primary transition-transform duration-300" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                </button>
+                <div class="package-details-0 overflow-hidden transition-all duration-300 max-h-0">
+                  <div class="pt-4 space-y-4">
+                    <div>
+                      <div class="flex items-center gap-2 mb-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-primary"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                        <span class="font-semibold text-foreground">Incluso:</span>
+                      </div>
+                      <ul class="ml-6 space-y-1 text-muted-foreground">
+                        <li>Transporte Terrestre ida e volta</li>
+                        <li>Guia de Turismo Bilíngue</li>
+                        <li>Pulseira de Identificação</li>
+                      </ul>
+                    </div>
+                    <div>
+                      <div class="flex items-center gap-2 mb-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-red-500"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></svg>
+                        <span class="font-semibold text-foreground">Não Incluso:</span>
+                      </div>
+                      <ul class="ml-6 space-y-1 text-muted-foreground">
+                        <li>Alimentação e Bebida</li>
+                        <li>Passeios extras</li>
+                        <li>Mergulho</li>
+                        <li>Projeto Tamar</li>
+                        <li>Reserva Sapirangas</li>
+                        <li>Castelo Garcia D'Ávila</li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <a href="https://wa.me/5571987530126?text=Olá! Tenho interesse no pacote Praia do Forte + Guarajuba" target="_blank" rel="noopener noreferrer" 
+                 class="mt-6 w-full bg-primary hover:bg-primary/90 text-white rounded-full px-6 py-3 flex items-center justify-center gap-2 font-semibold transition-all hover:shadow-lg">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+                Reservar minha vaga
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Destino 2: Ilha dos Frades -->
+        <div class="bg-card rounded-2xl shadow-lg overflow-hidden border border-border fade-in">
+          <div class="flex flex-col lg:flex-row">
+            <div class="relative lg:w-1/3 h-64 lg:h-auto">
+              <img src="WhatsApp Image 2026-01-15 at 12.19.14 (3).jpeg" alt="Ilha dos Frades" class="w-full h-full object-cover">
+              <span class="absolute top-4 left-4 bg-sky-500 text-white px-3 py-1 rounded-full text-sm font-medium flex items-center gap-1">
+                <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+                Day Trip
+              </span>
+            </div>
+            <div class="flex-1 p-6 lg:p-8">
+              <h3 class="text-2xl font-bold text-foreground mb-1">Bate e Volta Ilha dos Frades - Loreto + Paramana</h3>
+              <p class="text-primary font-medium mb-4">(Baía de Todos os Santos)</p>
+              
+              <div class="flex flex-col sm:flex-row sm:items-center gap-4 mb-4 text-muted-foreground">
+                <div class="flex items-center gap-2">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                  <span class="text-sm">Saída: Consulte a data - Praça da Simpatia (Camaçari) ou Shopping Da Bahia</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                  <span class="text-sm">Retorno às 16:00h</span>
+                </div>
+              </div>
+
+              <div class="bg-primary/5 rounded-xl p-4 mb-6">
+                <p class="text-3xl font-bold text-primary">R$ 120,00 <span class="text-base font-normal text-muted-foreground">por pessoa</span></p>
+                <p class="text-sm text-muted-foreground">Criança 6-10 anos: R$ 100,00</p>
+              </div>
+
+              <div class="border-t border-border pt-4">
+                <button onclick="togglePackageDetails(1)" class="w-full flex items-center justify-between py-2 text-left hover:text-primary transition-colors">
+                  <span class="font-semibold text-foreground">Ver detalhes do passeio</span>
+                  <svg class="package-icon-1 w-5 h-5 text-primary transition-transform duration-300" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                </button>
+                <div class="package-details-1 overflow-hidden transition-all duration-300 max-h-0">
+                  <div class="pt-4 space-y-4">
+                    <p class="text-muted-foreground">Caminhada ecológica de Paramana para Loreto (15 a 20 min). Pode levar alimentos, bebidas e cooler.</p>
+                    <div>
+                      <div class="flex items-center gap-2 mb-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-primary"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                        <span class="font-semibold text-foreground">Incluso:</span>
+                      </div>
+                      <ul class="ml-6 space-y-1 text-muted-foreground">
+                        <li>Ônibus Executivo ida e volta</li>
+                        <li>Travessia de barco ida e volta</li>
+                        <li>Coordenador de grupo</li>
+                        <li>Pulseirinha de identificação</li>
+                      </ul>
+                    </div>
+                    <div>
+                      <div class="flex items-center gap-2 mb-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-red-500"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></svg>
+                        <span class="font-semibold text-foreground">Não Incluso:</span>
+                      </div>
+                      <ul class="ml-6 space-y-1 text-muted-foreground">
+                        <li>Alimentação</li>
+                        <li>Passeio Opcional</li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <a href="https://wa.me/5571987530126?text=Olá! Tenho interesse no pacote Ilha dos Frades - Loreto + Paramana" target="_blank" rel="noopener noreferrer" 
+                 class="mt-6 w-full bg-primary hover:bg-primary/90 text-white rounded-full px-6 py-3 flex items-center justify-center gap-2 font-semibold transition-all hover:shadow-lg">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+                Reservar minha vaga
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Destino 3: Cachoeira do Urubu -->
+        <div class="bg-card rounded-2xl shadow-lg overflow-hidden border border-border fade-in">
+          <div class="flex flex-col lg:flex-row">
+            <div class="relative lg:w-1/3 h-64 lg:h-auto">
+              <img src="WhatsApp Image 2026-01-15 at 12.38.14 (1).jpeg" alt="Cachoeira do Urubu" class="w-full h-full object-cover">
+              <span class="absolute top-4 left-4 bg-primary text-white px-3 py-1 rounded-full text-sm font-medium flex items-center gap-1">
+                <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/></svg>
+                Aventura
+              </span>
+            </div>
+            <div class="flex-1 p-6 lg:p-8">
+              <h3 class="text-2xl font-bold text-foreground mb-1">Bate Volta Cachoeira do Urubu</h3>
+              <p class="text-primary font-medium mb-4">(Santo Amaro - Recôncavo Baiano)</p>
+              
+              <div class="flex flex-col sm:flex-row sm:items-center gap-4 mb-4 text-muted-foreground">
+                <div class="flex items-center gap-2">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                  <span class="text-sm">Saída: Consulte a data - a partir das 6h</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                  <span class="text-sm">Retorno às 15:00h</span>
+                </div>
+              </div>
+
+              <div class="bg-primary/5 rounded-xl p-4 mb-6">
+                <p class="text-3xl font-bold text-primary">R$ 89,00 <span class="text-base font-normal text-muted-foreground">por pessoa</span></p>
+              </div>
+
+              <div class="border-t border-border pt-4">
+                <button onclick="togglePackageDetails(2)" class="w-full flex items-center justify-between py-2 text-left hover:text-primary transition-colors">
+                  <span class="font-semibold text-foreground">Ver detalhes do passeio</span>
+                  <svg class="package-icon-2 w-5 h-5 text-primary transition-transform duration-300" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                </button>
+                <div class="package-details-2 overflow-hidden transition-all duration-300 max-h-0">
+                  <div class="pt-4 space-y-4">
+                    <div class="bg-accent/10 rounded-lg p-3">
+                      <p class="font-semibold text-foreground mb-2">Informações da Trilha:</p>
+                      <ul class="text-sm text-muted-foreground space-y-1">
+                        <li>• 5km ida e 5km volta</li>
+                        <li>• 1:30 de caminhada para ir e voltar</li>
+                        <li>• Nível de dificuldade: Médio</li>
+                        <li>• Duas travessias por dentro do rio (molhar até a cintura)</li>
+                        <li>• Passagem por ponte férrea sobre o rio com 30 metros de altura</li>
+                      </ul>
+                    </div>
+                    <div class="bg-accent/10 rounded-lg p-3">
+                      <p class="font-semibold text-foreground mb-2">Roteiro:</p>
+                      <ul class="text-sm text-muted-foreground space-y-1">
+                        <li>• Ponte Férrea sobre o Rio Sergi</li>
+                        <li>• Cachoeira do Chuveirinho</li>
+                        <li>• Cachoeira da Toca do Lobo</li>
+                        <li>• Cachoeira do Urubu</li>
+                      </ul>
+                    </div>
+                    <p class="text-sm text-muted-foreground italic">Obs: Não possui comércio no local - levar lanche/almoço, água potável, mochila e saco plástico para roupas molhadas.</p>
+                    <div>
+                      <div class="flex items-center gap-2 mb-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-primary"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                        <span class="font-semibold text-foreground">Incluso:</span>
+                      </div>
+                      <ul class="ml-6 space-y-1 text-muted-foreground">
+                        <li>Transporte ida e volta</li>
+                        <li>Coordenadores de grupo</li>
+                        <li>Pulseira de identificação</li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <a href="https://wa.me/5571987530126?text=Olá! Tenho interesse no pacote Cachoeira do Urubu" target="_blank" rel="noopener noreferrer" 
+                 class="mt-6 w-full bg-primary hover:bg-primary/90 text-white rounded-full px-6 py-3 flex items-center justify-center gap-2 font-semibold transition-all hover:shadow-lg">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+                Reservar minha vaga
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Destino 4: Chapada Diamantina -->
+        <div class="bg-card rounded-2xl shadow-lg overflow-hidden border border-border fade-in">
+          <div class="flex flex-col lg:flex-row">
+            <div class="relative lg:w-1/3 h-64 lg:h-auto">
+              <img src="WhatsApp Image 2026-01-15 at 14.01.37 (4).jpeg" alt="Chapada Diamantina" class="w-full h-full object-cover">
+              <span class="absolute top-4 left-4 bg-accent text-foreground px-3 py-1 rounded-full text-sm font-medium flex items-center gap-1">
+                <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/></svg>
+                Fim de Semana
+              </span>
+            </div>
+            <div class="flex-1 p-6 lg:p-8">
+              <h3 class="text-2xl font-bold text-foreground mb-1">Chapada Diamantina</h3>
+              <p class="text-primary font-medium mb-4">(Lençóis - Bahia)</p>
+              
+              <div class="flex flex-col sm:flex-row sm:items-center gap-4 mb-4 text-muted-foreground">
+                <div class="flex items-center gap-2">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                  <span class="text-sm">Saída: Consulte a data - Sexta às 22h Shopping da Bahia</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                  <span class="text-sm">Retorno: Domingo 15h</span>
+                </div>
+              </div>
+
+              <div class="bg-primary/5 rounded-xl p-4 mb-6">
+                <p class="text-3xl font-bold text-primary">R$ 370,00 <span class="text-base font-normal text-muted-foreground">por pessoa</span></p>
+                <p class="text-sm text-muted-foreground">Criança até 5 anos não paga | 6-10 anos: consultar</p>
+              </div>
+
+              <div class="border-t border-border pt-4">
+                <button onclick="togglePackageDetails(3)" class="w-full flex items-center justify-between py-2 text-left hover:text-primary transition-colors">
+                  <span class="font-semibold text-foreground">Ver detalhes do passeio</span>
+                  <svg class="package-icon-3 w-5 h-5 text-primary transition-transform duration-300" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                </button>
+                <div class="package-details-3 overflow-hidden transition-all duration-300 max-h-0">
+                  <div class="pt-4 space-y-4">
+                    <div class="bg-accent/10 rounded-lg p-3">
+                      <p class="font-semibold text-foreground mb-2">Roteiro:</p>
+                      <ul class="text-sm text-muted-foreground space-y-1">
+                        <li>• Gruta da Lapa Doce</li>
+                        <li>• Fazenda Pratinha</li>
+                        <li>• Morro do Pai Inácio</li>
+                        <li>• Gruta Azul</li>
+                        <li>• Poço do Diabo</li>
+                        <li>• Mucugezinho</li>
+                      </ul>
+                    </div>
+                    <div>
+                      <div class="flex items-center gap-2 mb-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-primary"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                        <span class="font-semibold text-foreground">Incluso:</span>
+                      </div>
+                      <ul class="ml-6 space-y-1 text-muted-foreground">
+                        <li>Transporte</li>
+                        <li>Hospedagem com café da manhã do domingo</li>
+                        <li>Hospedagem em Lençóis</li>
+                        <li>Translado para os passeios</li>
+                        <li>Água</li>
+                      </ul>
+                    </div>
+                    <div>
+                      <div class="flex items-center gap-2 mb-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-red-500"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></svg>
+                        <span class="font-semibold text-foreground">Não Incluso (taxas locais):</span>
+                      </div>
+                      <ul class="ml-6 space-y-1 text-muted-foreground">
+                        <li>Gruta da Lapa Doce R$ 70,00</li>
+                        <li>Fazenda Pratinha R$ 110,00</li>
+                        <li>Morro do Pai Inácio R$ 12,00</li>
+                        <li>Café da manhã extra do sábado R$ 40,00</li>
+                        <li>Coordenação/Guia R$ 30,00</li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <a href="https://wa.me/5571987530126?text=Olá! Tenho interesse no pacote Chapada Diamantina" target="_blank" rel="noopener noreferrer" 
+                 class="mt-6 w-full bg-primary hover:bg-primary/90 text-white rounded-full px-6 py-3 flex items-center justify-center gap-2 font-semibold transition-all hover:shadow-lg">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+                Reservar minha vaga
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Destino 5: Rolf Parque -->
+        <div class="bg-card rounded-2xl shadow-lg overflow-hidden border border-border fade-in">
+          <div class="flex flex-col lg:flex-row">
+            <div class="relative lg:w-1/3 h-64 lg:h-auto">
+              <img src="WhatsApp Image 2026-01-15 at 14.08.40 (6).jpeg" alt="Rolf Parque" class="w-full h-full object-cover">
+              <span class="absolute top-4 left-4 bg-sky-500 text-white px-3 py-1 rounded-full text-sm font-medium flex items-center gap-1">
+                <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/></svg>
+                Day Trip
+              </span>
+            </div>
+            <div class="flex-1 p-6 lg:p-8">
+              <h3 class="text-2xl font-bold text-foreground mb-1">Bate Volta Rolf Parque</h3>
+              <p class="text-primary font-medium mb-4">(Pojuca - Bahia)</p>
+              
+              <div class="flex flex-col sm:flex-row sm:items-center gap-4 mb-4 text-muted-foreground">
+                <div class="flex items-center gap-2">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                  <span class="text-sm">Saída: Consulte a data - 7h Shopping da Bahia</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                  <span class="text-sm">Retorno às 17h</span>
+                </div>
+              </div>
+
+              <div class="bg-primary/5 rounded-xl p-4 mb-6">
+                <p class="text-3xl font-bold text-primary">R$ 150,00 <span class="text-base font-normal text-muted-foreground">por pessoa (a partir de 6 anos)</span></p>
+                <p class="text-sm text-muted-foreground">Criança 1-5 anos (acima de 1m): R$ 50,00</p>
+              </div>
+
+              <div class="border-t border-border pt-4">
+                <button onclick="togglePackageDetails(4)" class="w-full flex items-center justify-between py-2 text-left hover:text-primary transition-colors">
+                  <span class="font-semibold text-foreground">Ver detalhes do passeio</span>
+                  <svg class="package-icon-4 w-5 h-5 text-primary transition-transform duration-300" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                </button>
+                <div class="package-details-4 overflow-hidden transition-all duration-300 max-h-0">
+                  <div class="pt-4 space-y-4">
+                    <div>
+                      <div class="flex items-center gap-2 mb-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-primary"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                        <span class="font-semibold text-foreground">Incluso:</span>
+                      </div>
+                      <ul class="ml-6 space-y-1 text-muted-foreground">
+                        <li>Transporte ida e volta</li>
+                        <li>Coordenador de grupo</li>
+                        <li>Pulseirinha de Identificação</li>
+                        <li>Day Use - Ingresso do parque a partir de 6 anos</li>
+                      </ul>
+                    </div>
+                    <div>
+                      <div class="flex items-center gap-2 mb-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-red-500"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></svg>
+                        <span class="font-semibold text-foreground">Não Incluso:</span>
+                      </div>
+                      <ul class="ml-6 space-y-1 text-muted-foreground">
+                        <li>Alimentação e Bebidas</li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <a href="https://wa.me/5571987530126?text=Olá! Tenho interesse no pacote Rolf Parque" target="_blank" rel="noopener noreferrer" 
+                 class="mt-6 w-full bg-primary hover:bg-primary/90 text-white rounded-full px-6 py-3 flex items-center justify-center gap-2 font-semibold transition-all hover:shadow-lg">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+                Reservar minha vaga
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Destino 6: Porto Seguro -->
+        <div class="bg-card rounded-2xl shadow-lg overflow-hidden border border-border fade-in">
+          <div class="flex flex-col lg:flex-row">
+            <div class="relative lg:w-1/3 h-64 lg:h-auto">
+              <img src="WhatsApp Image 2026-01-15 at 14.27.16 (1).jpeg" alt="Porto Seguro" class="w-full h-full object-cover">
+              <span class="absolute top-4 left-4 bg-accent text-foreground px-3 py-1 rounded-full text-sm font-medium flex items-center gap-1">
+                <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                Pacote Completo
+              </span>
+            </div>
+            <div class="flex-1 p-6 lg:p-8">
+              <h3 class="text-2xl font-bold text-foreground mb-1">Porto Seguro</h3>
+              <p class="text-primary font-medium mb-4">(Costa do Descobrimento - Bahia)</p>
+              
+              <div class="flex flex-col sm:flex-row sm:items-center gap-4 mb-4 text-muted-foreground">
+                <div class="flex items-center gap-2">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                  <span class="text-sm">Saída: Consulte a data - 18h Rodoviária de Salvador</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                  <span class="text-sm">Chegada às 9h em Porto Seguro</span>
+                </div>
+              </div>
+
+              <div class="bg-primary/5 rounded-xl p-4 mb-6">
+                <p class="text-3xl font-bold text-primary">R$ 1.050,00 <span class="text-base font-normal text-muted-foreground">individual</span></p>
+              </div>
+
+              <div class="border-t border-border pt-4">
+                <button onclick="togglePackageDetails(5)" class="w-full flex items-center justify-between py-2 text-left hover:text-primary transition-colors">
+                  <span class="font-semibold text-foreground">Ver detalhes do passeio</span>
+                  <svg class="package-icon-5 w-5 h-5 text-primary transition-transform duration-300" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                </button>
+                <div class="package-details-5 overflow-hidden transition-all duration-300 max-h-0">
+                  <div class="pt-4 space-y-4">
+                    <div class="bg-accent/10 rounded-lg p-3">
+                      <p class="font-semibold text-foreground mb-2">Passeios inclusos no pacote:</p>
+                      <ul class="text-sm text-muted-foreground space-y-1">
+                        <li>• Centro histórico</li>
+                        <li>• Passarela do Álcool</li>
+                        <li>• Coroa Vermelha</li>
+                        <li>• Feira de artesanato</li>
+                        <li>• Santa Cruz Cabrália</li>
+                        <li>• Toa Toa barraca de Praia</li>
+                      </ul>
+                    </div>
+                    <div>
+                      <div class="flex items-center gap-2 mb-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-red-500"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></svg>
+                        <span class="font-semibold text-foreground">Não Incluso:</span>
+                      </div>
+                      <ul class="ml-6 space-y-1 text-muted-foreground">
+                        <li>Café da manhã da quinta R$ 30,00 (opcional)</li>
+                        <li>Praia de Mucugê no Arraial D'Ajuda R$ 100,00 (opcional)</li>
+                        <li>Acesso ao Eco Park R$ 90,00 (opcional)</li>
+                        <li>Passeio para Trancoso R$ 100,00 (opcional)</li>
+                        <li>Passeio para Caraíva R$ 150,00 (opcional)</li>
+                        <li>Valor do guia R$ 50,00 (obrigatório)</li>
+                        <li>Taxa de acesso a Porto Seguro R$ 10,00 (obrigatório)</li>
+                        <li>Taxa à tribo Indígena R$ 25,00 (opcional)</li>
+                      </ul>
+                    </div>
+                    <p class="text-sm text-muted-foreground italic">Obs: Os passeios para Trancoso, Arraial D'Ajuda, Eco Park e Caraíva só podem ser realizados na Sexta ou no Sábado (um por dia).</p>
+                  </div>
+                </div>
+              </div>
+
+              <a href="https://wa.me/5571987530126?text=Olá! Tenho interesse no pacote Porto Seguro" target="_blank" rel="noopener noreferrer" 
+                 class="mt-6 w-full bg-primary hover:bg-primary/90 text-white rounded-full px-6 py-3 flex items-center justify-center gap-2 font-semibold transition-all hover:shadow-lg">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+                Reservar minha vaga
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Destino 7: Maceió -->
+        <div class="bg-card rounded-2xl shadow-lg overflow-hidden border border-border fade-in">
+          <div class="flex flex-col lg:flex-row">
+            <div class="relative lg:w-1/3 h-64 lg:h-auto">
+              <img src="WhatsApp Image 2026-01-15 at 14.56.01 (7).jpeg" alt="Maceió" class="w-full h-full object-cover">
+              <span class="absolute top-4 left-4 bg-accent text-foreground px-3 py-1 rounded-full text-sm font-medium flex items-center gap-1">
+                <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+                Fim de Semana
+              </span>
+            </div>
+            <div class="flex-1 p-6 lg:p-8">
+              <h3 class="text-2xl font-bold text-foreground mb-1">Maceió / Praia do Gunga / Mirante do Gunga</h3>
+              <p class="text-primary font-medium mb-4">(Alagoas)</p>
+              
+              <div class="flex flex-col sm:flex-row sm:items-center gap-4 mb-4 text-muted-foreground">
+                <div class="flex items-center gap-2">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                  <span class="text-sm">Saída: Consulte a data - 19h Shopping da Bahia ou Praça da Simpatia</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                  <span class="text-sm">Retorno às 16h</span>
+                </div>
+              </div>
+
+              <div class="bg-primary/5 rounded-xl p-4 mb-6">
+                <p class="text-3xl font-bold text-primary">R$ 599,00 <span class="text-base font-normal text-muted-foreground">individual</span></p>
+                <p class="text-sm text-muted-foreground">Casadinha: R$ 1.160,00 | Criança 6-10 anos: R$ 550,00</p>
+              </div>
+
+              <div class="border-t border-border pt-4">
+                <button onclick="togglePackageDetails(6)" class="w-full flex items-center justify-between py-2 text-left hover:text-primary transition-colors">
+                  <span class="font-semibold text-foreground">Ver detalhes do passeio</span>
+                  <svg class="package-icon-6 w-5 h-5 text-primary transition-transform duration-300" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                </button>
+                <div class="package-details-6 overflow-hidden transition-all duration-300 max-h-0">
+                  <div class="pt-4 space-y-4">
+                    <div>
+                      <div class="flex items-center gap-2 mb-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-primary"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                        <span class="font-semibold text-foreground">Incluso:</span>
+                      </div>
+                      <ul class="ml-6 space-y-1 text-muted-foreground">
+                        <li>Ônibus executivo</li>
+                        <li>Hospedagem</li>
+                        <li>Café da manhã no domingo</li>
+                        <li>Coordenador de grupo</li>
+                      </ul>
+                    </div>
+                    <div>
+                      <div class="flex items-center gap-2 mb-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-red-500"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></svg>
+                        <span class="font-semibold text-foreground">Não Incluso:</span>
+                      </div>
+                      <ul class="ml-6 space-y-1 text-muted-foreground">
+                        <li>Café da manhã no sábado (opcional)</li>
+                        <li>Taxa do guia R$ 40,00 por pessoa (obrigatório)</li>
+                        <li>Mirante do Gunga R$ 10,00 por pessoa (opcional)</li>
+                        <li>Day use Receptivo Barra Mar ou Pontal do Maragogi R$ 50,00 a R$ 70,00 (obrigatório)</li>
+                        <li>Passeio para as Piscinas Naturais ou Passeio de Orla (opcional)</li>
+                        <li>Passeio de Buggy (opcional)</li>
+                        <li>Quarto duplo/casal exclusivo R$ 50,00</li>
+                      </ul>
+                    </div>
+                    <p class="text-sm text-muted-foreground italic">Obs: Hospedagem automaticamente em quarto triplo ou quádruplo.</p>
+                  </div>
+                </div>
+              </div>
+
+              <a href="https://wa.me/5571987530126?text=Olá! Tenho interesse no pacote Maceió / Praia do Gunga" target="_blank" rel="noopener noreferrer" 
+                 class="mt-6 w-full bg-primary hover:bg-primary/90 text-white rounded-full px-6 py-3 flex items-center justify-center gap-2 font-semibold transition-all hover:shadow-lg">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+                Reservar minha vaga
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Destino 8: Aracaju -->
+        <div class="bg-card rounded-2xl shadow-lg overflow-hidden border border-border fade-in">
+          <div class="flex flex-col lg:flex-row">
+            <div class="relative lg:w-1/3 h-64 lg:h-auto">
+              <img src="WhatsApp Image 2026-01-15 at 15.26.02 (2).jpeg" alt="Aracaju" class="w-full h-full object-cover">
+              <span class="absolute top-4 left-4 bg-accent text-foreground px-3 py-1 rounded-full text-sm font-medium flex items-center gap-1">
+                <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                Fim de Semana
+              </span>
+            </div>
+            <div class="flex-1 p-6 lg:p-8">
+              <h3 class="text-2xl font-bold text-foreground mb-1">Aracaju + City Tour + Lagoa dos Tambaquis</h3>
+              <p class="text-primary font-medium mb-4">(Sergipe)</p>
+              
+              <div class="flex flex-col sm:flex-row sm:items-center gap-4 mb-4 text-muted-foreground">
+                <div class="flex items-center gap-2">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                  <span class="text-sm">Saída: Consulte a data - 23h Rodoviária de Salvador ou Praça da Simpatia</span>
+                </div>
+              </div>
+
+              <div class="bg-primary/5 rounded-xl p-4 mb-6">
+                <p class="text-3xl font-bold text-primary">R$ 399,00 <span class="text-base font-normal text-muted-foreground">individual</span></p>
+                <p class="text-sm text-muted-foreground">Criança até 5 anos não paga (vai no colo) | Quarto de casal +R$ 50,00</p>
+              </div>
+
+              <div class="border-t border-border pt-4">
+                <button onclick="togglePackageDetails(7)" class="w-full flex items-center justify-between py-2 text-left hover:text-primary transition-colors">
+                  <span class="font-semibold text-foreground">Ver detalhes do passeio</span>
+                  <svg class="package-icon-7 w-5 h-5 text-primary transition-transform duration-300" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                </button>
+                <div class="package-details-7 overflow-hidden transition-all duration-300 max-h-0">
+                  <div class="pt-4 space-y-4">
+                    <div class="bg-accent/10 rounded-lg p-3">
+                      <p class="font-semibold text-foreground mb-2">Roteiro City Tour:</p>
+                      <ul class="text-sm text-muted-foreground space-y-1">
+                        <li>• Passarela do Caranguejo</li>
+                        <li>• Arcos da Orla</li>
+                        <li>• Mercados Municipais</li>
+                        <li>• Largo da Gente Sergipana</li>
+                        <li>• Museu Interativo da Gente Sergipana/Teleférico</li>
+                        <li>• Lagoa dos Tambaquis</li>
+                      </ul>
+                    </div>
+                    <div>
+                      <div class="flex items-center gap-2 mb-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-primary"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                        <span class="font-semibold text-foreground">Incluso:</span>
+                      </div>
+                      <ul class="ml-6 space-y-1 text-muted-foreground">
+                        <li>Transporte ida e volta</li>
+                        <li>1 diária de hospedagem com café da manhã de domingo em Aracaju</li>
+                        <li>Traslados aos atrativos turísticos</li>
+                        <li>Coordenador</li>
+                        <li>Pulseira de identificação</li>
+                      </ul>
+                    </div>
+                    <div>
+                      <div class="flex items-center gap-2 mb-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-red-500"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></svg>
+                        <span class="font-semibold text-foreground">Não Incluso:</span>
+                      </div>
+                      <ul class="ml-6 space-y-1 text-muted-foreground">
+                        <li>Café da manhã (sábado) - opcional</li>
+                        <li>Taxa guia R$ 30,00 (obrigatório)</li>
+                        <li>Entrada da Barra Lagoa dos Tambaquis R$ 60,00 por pessoa</li>
+                        <li>Alimentação e bebidas</li>
+                        <li>Atividades extras no destino</li>
+                        <li>Seguro Viagem</li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <a href="https://wa.me/5571987530126?text=Olá! Tenho interesse no pacote Aracaju + City Tour" target="_blank" rel="noopener noreferrer" 
+                 class="mt-6 w-full bg-primary hover:bg-primary/90 text-white rounded-full px-6 py-3 flex items-center justify-center gap-2 font-semibold transition-all hover:shadow-lg">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+                Reservar minha vaga
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Destino 9: Itacaré -->
+        <div class="bg-card rounded-2xl shadow-lg overflow-hidden border border-border fade-in">
+          <div class="flex flex-col lg:flex-row">
+            <div class="relative lg:w-1/3 h-64 lg:h-auto">
+             <img src="WhatsApp Image 2026-01-15 at 15.28.34 (4).jpeg" alt="Itacaré" class="w-full h-full object-cover">
+              <span class="absolute top-4 left-4 bg-accent text-foreground px-3 py-1 rounded-full text-sm font-medium flex items-center gap-1">
+                <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+                Fim de Semana
+              </span>
+            </div>
+            <div class="flex-1 p-6 lg:p-8">
+              <h3 class="text-2xl font-bold text-foreground mb-1">Itacaré + Cachoeira do Tijuípe + 4 Praias Urbanas</h3>
+              <p class="text-primary font-medium mb-4">(Costa do Cacau - Bahia)</p>
+              
+              <div class="flex flex-col sm:flex-row sm:items-center gap-4 mb-4 text-muted-foreground">
+                <div class="flex items-center gap-2">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                  <span class="text-sm">Saída: Consulte a data - 22h Shopping da Bahia ou 23h Praça da Simpatia</span>
+                </div>
+              </div>
+
+              <div class="bg-primary/5 rounded-xl p-4 mb-6">
+                <p class="text-3xl font-bold text-primary">R$ 400,00 <span class="text-base font-normal text-muted-foreground">individual</span></p>
+              </div>
+
+              <div class="border-t border-border pt-4">
+                <button onclick="togglePackageDetails(8)" class="w-full flex items-center justify-between py-2 text-left hover:text-primary transition-colors">
+                  <span class="font-semibold text-foreground">Ver detalhes do passeio</span>
+                  <svg class="package-icon-8 w-5 h-5 text-primary transition-transform duration-300" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                </button>
+                <div class="package-details-8 overflow-hidden transition-all duration-300 max-h-0">
+                  <div class="pt-4 space-y-4">
+                    <div class="bg-accent/10 rounded-lg p-3">
+                      <p class="font-semibold text-foreground mb-2">Praias Urbanas:</p>
+                      <ul class="text-sm text-muted-foreground space-y-1">
+                        <li>• Praia da Ribeira</li>
+                        <li>• Praia da Tiririca</li>
+                        <li>• Praia do Rezende</li>
+                        <li>• Praia da Concha</li>
+                      </ul>
+                    </div>
+                    <div>
+                      <div class="flex items-center gap-2 mb-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-primary"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                        <span class="font-semibold text-foreground">Incluso:</span>
+                      </div>
+                      <ul class="ml-6 space-y-1 text-muted-foreground">
+                        <li>Ônibus ida e volta</li>
+                        <li>Hospedagem com café da manhã (Domingo)</li>
+                        <li>Pulseira de identificação</li>
+                      </ul>
+                    </div>
+                    <div>
+                      <div class="flex items-center gap-2 mb-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-red-500"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></svg>
+                        <span class="font-semibold text-foreground">Não Incluso:</span>
+                      </div>
+                      <ul class="ml-6 space-y-1 text-muted-foreground">
+                        <li>Café da manhã - a consultar</li>
+                        <li>Guia/Coordenador R$ 30,00 por pessoa</li>
+                        <li>Taxa de acesso à Cachoeira do Tijuípe R$ 30,00</li>
+                        <li>Quarto de casal R$ 50,00</li>
+                        <li>Transfer rodoviária/pousada R$ 40,00 ida e volta</li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <a href="https://wa.me/5571987530126?text=Olá! Tenho interesse no pacote Itacaré + Cachoeira do Tijuípe" target="_blank" rel="noopener noreferrer" 
+                 class="mt-6 w-full bg-primary hover:bg-primary/90 text-white rounded-full px-6 py-3 flex items-center justify-center gap-2 font-semibold transition-all hover:shadow-lg">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+                Reservar minha vaga
+              </a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+  <!-- FIM DA NOVA SEÇÃO DE PACOTES -->
+
+  <!-- HOW IT WORKS SECTION -->
+  <section id="como-funciona" class="py-24 lg:py-32 bg-muted/50">
+    <div class="container mx-auto px-4 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <span class="text-primary font-semibold tracking-wider uppercase text-sm">Como funciona</span>
+        <h2 class="text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mt-4 mb-6">
+          Simples, rápido e <span class="text-primary">sem burocracia</span>
+        </h2>
+        <p class="text-lg text-muted-foreground">Em 3 passos você já está pronto pra sua próxima aventura.</p>
+      </div>
+
+      <div class="relative">
+        <div class="hidden lg:block absolute top-1/2 left-0 right-0 h-0.5 bg-border -translate-y-1/2"></div>
+
+        <div class="grid md:grid-cols-3 gap-8 lg:gap-12 relative">
+          <div class="relative fade-in">
+            <div class="bg-white p-8 rounded-2xl border border-border hover:border-primary/20 hover:shadow-xl transition-all text-center">
+              <div class="w-16 h-16 bg-primary text-white rounded-full flex items-center justify-center mx-auto mb-6 text-2xl font-bold shadow-lg shadow-primary/30">01</div>
+              <div class="w-14 h-14 bg-primary/10 rounded-xl flex items-center justify-center mx-auto mb-6">
+                <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-primary"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+              </div>
+              <h3 class="text-xl font-bold text-foreground mb-3">Chama a gente no WhatsApp</h3>
+              <p class="text-muted-foreground leading-relaxed">Manda uma mensagem, sem compromisso. Conta pra gente o que você procura.</p>
+            </div>
+          </div>
+
+          <div class="relative fade-in" style="animation-delay: 200ms">
+            <div class="bg-white p-8 rounded-2xl border border-border hover:border-primary/20 hover:shadow-xl transition-all text-center">
+              <div class="w-16 h-16 bg-primary text-white rounded-full flex items-center justify-center mx-auto mb-6 text-2xl font-bold shadow-lg shadow-primary/30">02</div>
+              <div class="w-14 h-14 bg-primary/10 rounded-xl flex items-center justify-center mx-auto mb-6">
+                <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-primary"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/></svg>
+              </div>
+              <h3 class="text-xl font-bold text-foreground mb-3">Recebe datas e valores</h3>
+              <p class="text-muted-foreground leading-relaxed">Tudo explicadinho e organizado. Transparência total, sem letras miúdas.</p>
+            </div>
+          </div>
+
+          <div class="relative fade-in" style="animation-delay: 400ms">
+            <div class="bg-white p-8 rounded-2xl border border-border hover:border-primary/20 hover:shadow-xl transition-all text-center">
+              <div class="w-16 h-16 bg-primary text-white rounded-full flex items-center justify-center mx-auto mb-6 text-2xl font-bold shadow-lg shadow-primary/30">03</div>
+              <div class="w-14 h-14 bg-primary/10 rounded-xl flex items-center justify-center mx-auto mb-6">
+                <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-primary"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>
+              </div>
+              <h3 class="text-xl font-bold text-foreground mb-3">Escolhe sua aventura</h3>
+              <p class="text-muted-foreground leading-relaxed">E deixa a gente cuidar do resto. É só fazer as malas e curtir!</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY SECTION -->
+  <section class="py-24 lg:py-32 bg-white">
+    <div class="container mx-auto px-4 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <div class="flex items-center justify-center gap-2 mb-4">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-primary"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+          <span class="text-primary font-semibold">@gltur.excursoes</span>
+        </div>
+        <h2 class="text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-6">
+          Veja nossas <span class="text-primary">aventuras</span>
+        </h2>
+        <p class="text-lg text-muted-foreground">
+          Acompanhe os melhores momentos das nossas excursões no Instagram
+        </p>
+      </div>
+
+      <!-- Instagram Videos Embeds -->
+      <div class="mb-16">
+        <h3 class="text-xl font-bold text-foreground mb-8 text-center flex items-center justify-center gap-2">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-primary"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+          Vídeos em Destaque
+        </h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div class="relative aspect-[9/16] rounded-2xl overflow-hidden shadow-xl bg-muted fade-in">
+            <iframe src="https://www.instagram.com/p/DSfD65PjNgD/embed" class="w-full h-full border-0" allowfullscreen scrolling="no" title="Aventuras GLTur"></iframe>
+          </div>
+          <div class="relative aspect-[9/16] rounded-2xl overflow-hidden shadow-xl bg-muted fade-in" style="animation-delay: 100ms">
+            <iframe src="https://www.instagram.com/reel/DQeJ63LkbF1/embed" class="w-full h-full border-0" allowfullscreen scrolling="no" title="Reel GLTur"></iframe>
+          </div>
+          <div class="relative aspect-[9/16] rounded-2xl overflow-hidden shadow-xl bg-muted fade-in" style="animation-delay: 200ms">
+            <iframe src="https://www.instagram.com/reel/DIKS6QHpJp7/embed" class="w-full h-full border-0" allowfullscreen scrolling="no" title="Reel GLTur 2"></iframe>
+          </div>
+          <div class="relative aspect-[9/16] rounded-2xl overflow-hidden shadow-xl bg-muted fade-in" style="animation-delay: 300ms">
+            <iframe src="https://www.instagram.com/p/C5HUAkZpSyK/embed" class="w-full h-full border-0" allowfullscreen scrolling="no" title="Post GLTur"></iframe>
+          </div>
+        </div>
+      </div>
+
+      <!-- Photo Gallery -->
+      <div class="grid grid-cols-2 md:grid-cols-3 gap-4 mb-12">
+        <div class="group relative aspect-square overflow-hidden rounded-2xl fade-in">
+          <img src="WhatsApp Image 2026-01-14 at 16.04.46 (2).jpeg" alt="Grupo na praia" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+          <div class="absolute inset-0 bg-primary/0 group-hover:bg-primary/40 transition-colors flex items-center justify-center">
+            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-white opacity-0 group-hover:opacity-100 transition-opacity"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+          </div>
+        </div>
+        <div class="group relative aspect-square overflow-hidden rounded-2xl fade-in" style="animation-delay: 100ms">
+          <img src="WhatsApp Image 2026-01-14 at 16.04.46 (1) - Copia.jpeg" alt="Arco de pedra natural" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+          <div class="absolute inset-0 bg-primary/0 group-hover:bg-primary/40 transition-colors flex items-center justify-center">
+            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-white opacity-0 group-hover:opacity-100 transition-opacity"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+          </div>
+        </div>
+        <div class="group relative aspect-square overflow-hidden rounded-2xl fade-in" style="animation-delay: 200ms">
+          <img src="WhatsApp Image 2026-01-14 at 16.04.44 (1) - Copia.jpeg" alt="Grupo na Chapada" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+          <div class="absolute inset-0 bg-primary/0 group-hover:bg-primary/40 transition-colors flex items-center justify-center">
+            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-white opacity-0 group-hover:opacity-100 transition-opacity"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+          </div>
+        </div>
+        <div class="group relative aspect-square overflow-hidden rounded-2xl fade-in" style="animation-delay: 300ms">
+          <img src="WhatsApp Image 2026-01-14 at 16.04.44.jpeg" alt="Lapa Doce" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+          <div class="absolute inset-0 bg-primary/0 group-hover:bg-primary/40 transition-colors flex items-center justify-center">
+            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-white opacity-0 group-hover:opacity-100 transition-opacity"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+          </div>
+        </div>
+        <div class="group relative aspect-square overflow-hidden rounded-2xl fade-in" style="animation-delay: 400ms">
+          <img src="WhatsApp Image 2026-01-14 at 16.04.48 (2).jpeg" alt="Montanha rochosa" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+          <div class="absolute inset-0 bg-primary/0 group-hover:bg-primary/40 transition-colors flex items-center justify-center">
+            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-white opacity-0 group-hover:opacity-100 transition-opacity"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+          </div>
+        </div>
+        <div class="group relative aspect-square overflow-hidden rounded-2xl fade-in" style="animation-delay: 500ms">
+          <img src="WhatsApp Image 2026-01-14 at 16.04.48.jpeg" alt="Canoa Quebrada" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+          <div class="absolute inset-0 bg-primary/0 group-hover:bg-primary/40 transition-colors flex items-center justify-center">
+            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-white opacity-0 group-hover:opacity-100 transition-opacity"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="text-center">
+        <a href="https://instagram.com/gltur.excursoes" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center border border-border bg-transparent hover:bg-muted text-foreground rounded-full px-8 h-14 text-lg font-medium transition-colors">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mr-2"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+          Siga no Instagram
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ SECTION -->
+  <section id="faq" class="py-24 lg:py-32 bg-muted/50">
+    <div class="container mx-auto px-4 lg:px-8">
+      <div class="max-w-3xl mx-auto">
+        <div class="text-center mb-16">
+          <span class="text-primary font-semibold tracking-wider uppercase text-sm">FAQ</span>
+          <h2 class="text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mt-4 mb-6">
+            Dúvidas <span class="text-primary">frequentes</span>
+          </h2>
+          <p class="text-lg text-muted-foreground">Não encontrou sua pergunta? Chama a gente no WhatsApp!</p>
+        </div>
+
+        <div class="space-y-4" id="faq-container">
+          <div class="faq-item border border-border rounded-2xl overflow-hidden bg-white fade-in">
+            <button onclick="toggleFaq(0)" class="faq-button w-full flex items-center justify-between p-6 text-left hover:bg-muted/50 transition-colors">
+              <span class="font-semibold text-foreground pr-8">Como faço para reservar uma viagem?</span>
+              <svg class="faq-icon w-5 h-5 text-primary shrink-0 transition-transform duration-300" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="faq-answer overflow-hidden transition-all duration-300 max-h-0">
+              <p class="px-6 pb-6 text-muted-foreground leading-relaxed">Simples! É só chamar a gente no WhatsApp, contar qual destino te interessa e a gente te passa todas as informações: datas, valores, o que está incluso. Sem compromisso, só informação.</p>
+            </div>
+          </div>
+
+          <div class="faq-item border border-border rounded-2xl overflow-hidden bg-white fade-in" style="animation-delay: 100ms">
+            <button onclick="toggleFaq(1)" class="faq-button w-full flex items-center justify-between p-6 text-left hover:bg-muted/50 transition-colors">
+              <span class="font-semibold text-foreground pr-8">O que está incluso nas excursões?</span>
+              <svg class="faq-icon w-5 h-5 text-primary shrink-0 transition-transform duration-300" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="faq-answer overflow-hidden transition-all duration-300 max-h-0">
+              <p class="px-6 pb-6 text-muted-foreground leading-relaxed">Geralmente incluímos transporte, hospedagem, guias locais e algumas refeições. Mas cada viagem é diferente, então sempre explicamos tudo detalhadamente antes de você confirmar.</p>
+            </div>
+          </div>
+
+          <div class="faq-item border border-border rounded-2xl overflow-hidden bg-white fade-in" style="animation-delay: 200ms">
+            <button onclick="toggleFaq(2)" class="faq-button w-full flex items-center justify-between p-6 text-left hover:bg-muted/50 transition-colors">
+              <span class="font-semibold text-foreground pr-8">Posso viajar sozinho(a)?</span>
+              <svg class="faq-icon w-5 h-5 text-primary shrink-0 transition-transform duration-300" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="faq-answer overflow-hidden transition-all duration-300 max-h-0">
+              <p class="px-6 pb-6 text-muted-foreground leading-relaxed">Claro! Muita gente viaja sozinha com a GLTur e acaba fazendo amigos incríveis. Nossos grupos são acolhedores e você nunca vai se sentir de fora.</p>
+            </div>
+          </div>
+
+          <div class="faq-item border border-border rounded-2xl overflow-hidden bg-white fade-in" style="animation-delay: 300ms">
+            <button onclick="toggleFaq(3)" class="faq-button w-full flex items-center justify-between p-6 text-left hover:bg-muted/50 transition-colors">
+              <span class="font-semibold text-foreground pr-8">Como funciona o pagamento?</span>
+              <svg class="faq-icon w-5 h-5 text-primary shrink-0 transition-transform duration-300" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="faq-answer overflow-hidden transition-all duration-300 max-h-0">
+              <p class="px-6 pb-6 text-muted-foreground leading-relaxed">Aceitamos PIX, cartão de crédito (parcelamos em até 12x) e transferência bancária. Você escolhe o que for melhor pra você.</p>
+            </div>
+          </div>
+
+          <div class="faq-item border border-border rounded-2xl overflow-hidden bg-white fade-in" style="animation-delay: 400ms">
+            <button onclick="toggleFaq(4)" class="faq-button w-full flex items-center justify-between p-6 text-left hover:bg-muted/50 transition-colors">
+              <span class="font-semibold text-foreground pr-8">E se eu precisar cancelar?</span>
+              <svg class="faq-icon w-5 h-5 text-primary shrink-0 transition-transform duration-300" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="faq-answer overflow-hidden transition-all duration-300 max-h-0">
+              <p class="px-6 pb-6 text-muted-foreground leading-relaxed">Entendemos que imprevistos acontecem. Temos uma política de cancelamento justa e transparente. Quanto antes você avisar, mais flexíveis podemos ser.</p>
+            </div>
+          </div>
+
+          <div class="faq-item border border-border rounded-2xl overflow-hidden bg-white fade-in" style="animation-delay: 500ms">
+            <button onclick="toggleFaq(5)" class="faq-button w-full flex items-center justify-between p-6 text-left hover:bg-muted/50 transition-colors">
+              <span class="font-semibold text-foreground pr-8">Os grupos são grandes?</span>
+              <svg class="faq-icon w-5 h-5 text-primary shrink-0 transition-transform duration-300" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="faq-answer overflow-hidden transition-all duration-300 max-h-0">
+              <p class="px-6 pb-6 text-muted-foreground leading-relaxed">Mantemos grupos de tamanho médio (geralmente entre 15-30 pessoas) pra garantir que todo mundo tenha uma experiência de qualidade e atenção personalizada.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA SECTION -->
+  <section class="relative py-24 lg:py-32 overflow-hidden">
+    <div class="absolute inset-0 z-0">
+      <img src="WhatsApp Image 2026-01-16 at 11.21.49.jpeg" alt="Grupo GLTur na Chapada Diamantina" class="w-full h-full object-cover">
+      <div class="absolute inset-0 bg-gradient-to-r from-primary/95 via-primary/90 to-primary/80"></div>
+    </div>
+
+    <div class="container mx-auto px-4 lg:px-8 relative z-10">
+      <div class="max-w-3xl mx-auto text-center fade-in">
+        <p class="text-white/80 text-lg mb-4">Tem gente que vende viagem.</p>
+        <h2 class="text-3xl md:text-4xl lg:text-6xl font-bold text-white mb-6 leading-tight">
+          A GLTur cria <span class="text-accent">lembranças.</span>
+        </h2>
+        <p class="text-xl text-white/90 mb-4">
+          Quem vai uma vez, entende. Quem entende, sempre volta.
+        </p>
+        <p class="text-white/70 mb-10">
+          As vagas são limitadas para manter a qualidade da experiência.
+        </p>
+
+        <a href="https://wa.me/5571987530126" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center bg-white hover:bg-white/90 text-primary rounded-full px-10 h-16 text-lg font-semibold shadow-2xl transition-all hover:scale-105">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mr-3"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+          Chamar a GLTur no WhatsApp
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ml-3"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </a>
+
+        <div class="flex flex-wrap justify-center gap-8 mt-10 text-white/70">
+          <div class="flex items-center gap-2">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/></svg>
+            <span>Atendimento seguro</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <span>Resposta em minutos</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-foreground text-white py-16">
+    <div class="container mx-auto px-4 lg:px-8">
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
+        <div class="lg:col-span-2">
+          <a href="#" class="flex items-center gap-2 mb-6">
+            <div class="w-10 h-10 rounded-xl bg-primary flex items-center justify-center">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-white"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <span class="font-bold text-2xl">GLTur</span>
+          </a>
+          <p class="text-white/70 max-w-md mb-6 leading-relaxed">
+            Turismo e excursões para quem quer sair da rotina sem dor de cabeça. Viva, viaje e aventure-se com quem entende de experiência.
+          </p>
+          <div class="flex gap-4">
+            <a href="https://instagram.com/gltur.excursoes" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-primary transition-colors">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+            </a>
+            <a href="https://wa.me/5571987530126" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-primary transition-colors">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="font-bold text-lg mb-6">Links Rápidos</h3>
+          <ul class="space-y-3">
+            <li><a href="#sobre" class="text-white/70 hover:text-primary transition-colors">Sobre nós</a></li>
+            <li><a href="#destinos" class="text-white/70 hover:text-primary transition-colors">Destinos</a></li>
+            <li><a href="#pacotes" class="text-white/70 hover:text-primary transition-colors">Pacotes</a></li>
+            <li><a href="#como-funciona" class="text-white/70 hover:text-primary transition-colors">Como funciona</a></li>
+            <li><a href="#faq" class="text-white/70 hover:text-primary transition-colors">FAQ</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="font-bold text-lg mb-6">Contato</h3>
+          <ul class="space-y-4">
+            <li>
+              <a href="https://wa.me/5571987530126" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 text-white/70 hover:text-primary transition-colors">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                <span>(71) 98753-0126</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://instagram.com/gltur.excursoes" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 text-white/70 hover:text-primary transition-colors">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+                <span>@gltur.excursoes</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+        <p class="text-white/50 text-sm">© 2026 GLTur. Todos os direitos reservados.</p>
+        <div class="flex gap-6 text-sm text-white/50">
+          <a href="#" class="hover:text-white transition-colors">Termos de uso</a>
+          <a href="#" class="hover:text-white transition-colors">Política de privacidade</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JavaScript -->
+  <script>
+    // Header scroll effect
+    window.addEventListener('scroll', function() {
+      const header = document.getElementById('header');
+      const headerText = header.querySelector('.header-text');
+      const navLinks = header.querySelectorAll('.nav-link');
+      
+      if (window.scrollY > 50) {
+        header.classList.remove('bg-transparent', 'py-5');
+        header.classList.add('bg-white/95', 'backdrop-blur-md', 'shadow-lg', 'py-3');
+        headerText.classList.remove('text-white');
+        headerText.classList.add('text-foreground');
+        navLinks.forEach(link => {
+          link.classList.remove('text-white/80');
+          link.classList.add('text-muted-foreground');
+        });
+      } else {
+        header.classList.add('bg-transparent', 'py-5');
+        header.classList.remove('bg-white/95', 'backdrop-blur-md', 'shadow-lg', 'py-3');
+        headerText.classList.add('text-white');
+        headerText.classList.remove('text-foreground');
+        navLinks.forEach(link => {
+          link.classList.add('text-white/80');
+          link.classList.remove('text-muted-foreground');
+        });
+      }
+    });
+
+    // Mobile menu toggle
+    document.getElementById('mobile-menu-btn').addEventListener('click', function() {
+      const menu = document.getElementById('mobile-menu');
+      if (menu.classList.contains('max-h-0')) {
+        menu.classList.remove('max-h-0', 'opacity-0');
+        menu.classList.add('max-h-96', 'opacity-100');
+      } else {
+        menu.classList.add('max-h-0', 'opacity-0');
+        menu.classList.remove('max-h-96', 'opacity-100');
+      }
+    });
+
+    // FAQ toggle
+    let openFaqIndex = null;
+    
+    function toggleFaq(index) {
+      const items = document.querySelectorAll('.faq-item');
+      
+      items.forEach((item, i) => {
+        const answer = item.querySelector('.faq-answer');
+        const icon = item.querySelector('.faq-icon');
+        
+        if (i === index && openFaqIndex !== index) {
+          answer.style.maxHeight = answer.scrollHeight + 'px';
+          icon.style.transform = 'rotate(180deg)';
+          openFaqIndex = index;
+        } else {
+          answer.style.maxHeight = '0';
+          icon.style.transform = 'rotate(0deg)';
+          if (i === index) openFaqIndex = null;
+        }
+      });
+    }
+
+    // Package details toggle
+    function togglePackageDetails(index) {
+      const details = document.querySelector('.package-details-' + index);
+      const icon = document.querySelector('.package-icon-' + index);
+      
+      if (details.style.maxHeight && details.style.maxHeight !== '0px') {
+        details.style.maxHeight = '0';
+        icon.style.transform = 'rotate(0deg)';
+      } else {
+        details.style.maxHeight = details.scrollHeight + 'px';
+        icon.style.transform = 'rotate(180deg)';
+      }
+    }
+
+    // Fade in animation on scroll
+    const observerOptions = {
+      threshold: 0.1,
+      rootMargin: '0px 0px -50px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.opacity = '1';
+          entry.target.style.transform = 'translateY(0)';
+        }
+      });
+    }, observerOptions);
+
+    document.querySelectorAll('.fade-in, .fade-in-left, .fade-in-right').forEach(el => {
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(20px)';
+      el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+      observer.observe(el);
+    });
+  </script>
+</body>
+</html>
